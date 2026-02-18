@@ -1,0 +1,220 @@
+:root {
+    --blanco: #FFFFFF;
+    --priamrio: #F4F0E7;
+    --oscuro: #282828;
+    --colorlogo: #9B907E;
+
+    --fuentrePrincipal: 3.8rem;
+}
+/* // : es un seudoselector que no existe en el html (custompropietis) */
+
+/* Globales */
+html {
+    font-size: 62.5%;
+    box-sizing: border-box; /* Hack para Box Model*/
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-size: 16px; /* 1rem = 10px*/
+    font-family: "Libre Baskerville", serif;
+}
+/* .contenedor {
+    max-width: 120rem;
+    /* margin: 7rem auto; */
+/* } */ */
+.boton {
+    background-color: var(--priamrio);
+    color: var(--oscuro);
+    padding: 1rem 3rem;
+    margin-top: 3rem;
+    font-size: 2rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: .5rem ;
+    width: 70%;
+    text-align: center; 
+}
+@media (min-width: 768px) {
+    .boton {
+        width: auto;
+    }
+}
+
+/* Tipografia */
+h1 {
+    font-size: 3.8rem; 
+    text-align: center;
+}
+h2 {
+    font-size: 3.8rem; 
+    text-align: center;
+}
+h3 {
+    font-size: 2rem; 
+}
+h4 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+}
+
+/* Titulos */
+.title {
+    text-align: left;
+    font-size: 4.5re; 
+    font-family: "plus jakarta sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+    font-weight: 550;
+    transform: scaleY(0.85);
+}
+.title span {
+    font-size: 2.8rem;
+}
+.text {
+    text-align: center;
+}
+
+/* Navegacion Principal */
+/* .nav-bg {
+    background-color: var(--priamrio);
+} */
+.navegacion-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .navegacion-principal {
+    flex-direction: row;
+    justify-content: center;
+    gap: 4rem;
+    }
+}
+
+.navegacion-principal a {
+    text-align: center;
+    color: var(--oscuro);
+    text-decoration: none;
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 1.2rem 2.5rem;
+    background-color: var(--priamrio);
+    border: 1px solid var(--oscuro);
+    border-radius: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+
+
+}
+.navegacion-principal a:hover {
+    background-color: var(--colorlogo);
+}
+
+/* Hero */
+.hero {
+    background-image: url(../img/portada.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    position: relative;
+}
+.contenido-hero {
+    position: absolute;
+    background-color: rgb(0 0 0 / 0%);
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.contenido-hero h1 {
+    color: var(--blanco);
+}
+
+/* dos columnas */
+.dos-columnas {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding: 6rem 4rem;
+    align-items: start;
+    background-color: var(--oscuro);
+    color: var(--blanco);    
+}
+@media (min-width: 768px) {
+    .dos-columnas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 2rem;
+        min-height: 100vh;
+        align-items: stretch;
+    }
+    .text-area {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%; /* ocupa toda la atura del area del grid*/
+        min-height: 100%;
+    }
+}
+.imagenes {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    order: 1;
+}
+.text-area {
+    padding-left: 7rem;
+    grid-column: 1;
+    grid-row: 1;
+    order: 2;
+}
+.imagenes img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border: 5px solid var(--blanco);
+}
+.imagenes img:last-child {
+    width: 60%;
+    margin-top: 2rem;
+    right: 0;
+    top: 15rem;
+    margin-top: 10rem;
+}
+.imagenes img:first-child {
+    width: 70%;
+    margin-inline-start: auto;
+}
+.text-bottom nav a {
+    color: var(--blanco);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.text-bottom p {
+    font-size: 1.2rem;
+}
+.text-bottom nav {
+    margin-top: 4rem;
+}
+.text-bottom nav a::after {
+    content: " →";
+    margin-left: o.5rem;
+    transition: transform 0.3s ease;
+}
+.text-bottom nav a:hover::after {
+    transform: translateX(5px);
+}
+
