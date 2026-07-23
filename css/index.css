@@ -1,0 +1,129 @@
+/* css/index.css */
+/* Estilos específicos de la página de inicio (index.html) */
+
+/* ---- Hero principal con foto de fondo ---- */
+.hero {
+    background-image: url(../img/FotoDueñosPortada\ -\ copia.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center 20%;
+    height: 100vh;
+    position: relative;
+}
+
+/* ---- Fila de "pills" dentro del hero ---- */
+.hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 0 2rem;
+}
+
+.hero-pills .pill {
+    background-color: var(--primario);
+    color: var(--oscuro);
+    text-decoration: none;
+    padding: 1.4rem 2.5rem;
+    border-radius: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    letter-spacing: 0.05rem;
+    white-space: nowrap;
+}
+
+.hero-pills .pill:hover {
+    background-color: var(--colorlogo);
+}
+
+/* ---- Meet Cabello Moda (dos columnas) ---- */
+.dos-columnas {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding: 6rem 4rem;
+    align-items: start;
+    background-color: var(--oscuro);
+    color: var(--blanco);
+}
+
+@media (min-width: 768px) {
+    .dos-columnas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 2rem;
+        min-height: 100vh;
+        align-items: stretch;
+    }
+
+    .text-area {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        min-height: 100%;
+    }
+}
+
+.imagenes {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    order: 1;
+}
+
+.text-area {
+    padding-left: 7rem;
+    grid-column: 1;
+    grid-row: 1;
+    order: 2;
+}
+
+.imagenes img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border: 5px solid var(--blanco);
+}
+
+.imagenes img:last-child {
+    width: 60%;
+    right: 0;
+    top: 15rem;
+    margin-top: 10rem;
+}
+
+.imagenes img:first-child {
+    width: 70%;
+    margin-inline-start: auto;
+}
+
+.text-bottom nav a {
+    color: var(--blanco);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.text-bottom p {
+    font-size: 1.8rem;
+}
+
+.text-bottom nav {
+    margin-top: 2rem;
+}
+
+.text-bottom nav a::after {
+    content: " →";
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.text-bottom nav a:hover::after {
+    transform: translateX(5px);
+}

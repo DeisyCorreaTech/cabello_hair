@@ -1,0 +1,15 @@
+/* css/hairservices.css */
+/* Estilos específicos de la página Hair Services */
+
+.story-hero-hair-services {
+    min-height: 80vh;
+}
+
+.story-hero-hair-services .contenido-hero {
+    margin-top: 0;
+    padding-top: 3rem;
+}
+
+.hero-pills.story-hero-hair {
+    gap: 20rem;
+}

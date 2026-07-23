@@ -1,0 +1,158 @@
+/* css/productos.css */
+/* Estilos específicos de la página de Productos */
+
+/* ===== Fondo oscuro de la página (mismo tratamiento que citas.css) ===== */
+main {
+    background-color: var(--oscuro);
+    color: var(--blanco);
+    padding-bottom: 8rem;
+}
+
+/* Titulos */
+
+.productos-destacados .title,
+.catalogo .title {
+    text-align: center;
+    margin: 0 0 3rem;
+}
+
+.productos-destacados,
+.catalogo {
+    max-width: 140rem;
+    margin: 0 auto;
+    padding-top: 5rem;
+}
+
+/* ---- Grid de productos: 4-5 tarjetas por fila, igual que en citas ---- */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    /* minmax más chico que el original (24rem): caben más columnas por fila */
+    gap: 2.5rem;
+    padding: 3rem 4rem;
+}
+
+/* Tarjeta: sin fondo propio, la foto es la protagonista */
+.tarjeta-producto {
+    background: none;
+    border: 2px solid transparent;
+    /* reservado para :hover, evita que la tarjeta "salte" de tamaño */
+    border-radius: 0.8rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease;
+}
+
+.tarjeta-producto:hover {
+    border-color: var(--colorlogo);
+}
+
+/* Contenedor de la foto: mantiene 4 / 5 para que todas las tarjetas midan igual
+   aunque las imágenes originales tengan proporciones distintas */
+.tarjeta-foto-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+.tarjeta-producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Etiqueta de categoría sobre la foto, igual que en las tarjetas de servicio */
+.tarjeta-categoria-badge {
+    position: absolute;
+    left: 1.2rem;
+    bottom: 1.2rem;
+    background-color: rgb(0 0 0 / 55%);
+    color: var(--blanco);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.4rem;
+}
+
+.tarjeta-info {
+    padding: 1.2rem 0.2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.tarjeta-nombre {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--blanco);
+    margin: 0;
+}
+
+.tarjeta-precio {
+    font-size: 1.4rem;
+    color: var(--colorlogo);
+    margin: 0;
+}
+
+.boton-agregar {
+    margin-top: 1rem;
+    width: 100%;
+    font-size: 1.25rem;
+    padding: 0.8rem 1.5rem;
+}
+
+/* ---- Buscador y filtro ---- */
+.controles-catalogo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 4rem;
+    margin-bottom: 8rem;
+}
+
+@media (min-width: 768px) {
+    .controles-catalogo {
+        flex-direction: row;
+    }
+}
+
+.controles-catalogo input,
+.controles-catalogo select {
+    font-size: 1.6rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--colorlogo);
+    /* antes var(--oscuro): invisible sobre el nuevo fondo oscuro */
+    border-radius: 0.5rem;
+    font-family: inherit;
+    color: var(--oscuro);
+    background-color: var(--blanco);
+    /* el input en sí sigue claro: mejor legibilidad al escribir */
+}
+
+.mensaje-vacio {
+    text-align: center;
+    font-size: 1.8rem;
+    padding: 4rem 0;
+    color: var(--colorlogo);
+}
+
+.item-carrito .controles-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* BUGFIX: faltaba el punto y "buton" → "button" */
+.item-carrito button {
+    background: var(--primario);
+    border: 1px solid var(--oscuro);
+    border-radius: 0.3rem;
+    cursor: pointer;
+    width: 2.4rem;
+    height: 2.4rem;
+}

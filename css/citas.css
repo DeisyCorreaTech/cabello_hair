@@ -1,0 +1,299 @@
+/* ===== Etapa 3: Wizard de reserva de citas ===== */
+/* ===== Fondo oscuro del wizard completo (ajustado en esta etapa) ===== */
+
+.citas-wizard {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4rem 3rem 6rem;
+    background-color: var(--oscuro);
+    color: var(--blanco); /* color de texto por defecto para todo lo de adentro */
+}
+
+.citas-wizard .title {
+    text-align: center;
+    padding-left: 0;
+    color: var(--blanco);
+}
+
+/* ---- Indicador de progreso ---- */
+.wizard-progreso {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 4rem 0 5rem;
+    gap: 1rem 0;
+}
+
+.wizard-progreso li {
+    flex: 1 1 10rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03rem;
+    color: var(--colorlogo); /* pasos no visitados: color atenuado */
+    border-bottom: 3px solid var(--colorlogo);
+    padding-bottom: 1.2rem;
+}
+
+.wizard-progreso li.activo {
+    color: var(--blanco); /* paso actual: máximo contraste */
+    border-bottom-color: var(--blanco);
+}
+
+.wizard-progreso li.completado {
+    color: var(--colorlogo);
+    border-bottom-color: var(--colorlogo);
+}
+
+/* ---- Contenedor de cada paso ---- */
+.wizard-paso h2 {
+    color: var(--blanco);
+    margin-bottom: 1rem;
+}
+
+.servicio-seleccionado-resumen {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--colorlogo);
+    margin-bottom: 2rem;
+}
+
+/* ---- Grilla de servicios por categoría ---- */
+.servicios-por-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-top: 2rem;
+}
+
+.categoria-titulo {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    text-transform: uppercase;
+    font-size: 2rem;
+    letter-spacing: 0.05rem;
+    text-align: left;
+    padding: 0 0 1.5rem;
+    color: var(--blanco);
+    border-bottom: 1px solid var(--colorlogo);
+}
+
+/* 4-5 tarjetas por fila en pantallas grandes: minmax más chico que el
+   original (15rem vs 24rem) para caber más columnas por fila */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Tarjeta de servicio: sin fondo propio, la foto es la protagonista */
+.servicio-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background: none;
+    border: 2px solid transparent; /* reservamos el espacio del borde para :hover, evita que la tarjeta "salte" de tamaño */
+    border-radius: 0.8rem;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* Contenedor de la foto: fuerza proporción 3:4 (vertical) sin importar
+   el tamaño real de la imagen, para que todas las tarjetas se vean parejas */
+.servicio-foto-wrapper {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+.servicio-foto-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* recorta la imagen para llenar el espacio sin deformarla */
+    display: block;
+}
+
+/* Etiqueta de categoría sobre la foto (esquina inferior izquierda) */
+.servicio-categoria-badge {
+    position: absolute;
+    left: 1.2rem;
+    bottom: 1.2rem;
+    background-color: rgb(0 0 0 / 55%); /* negro semitransparente: legible sobre cualquier foto */
+    color: var(--blanco);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.4rem;
+}
+
+/* Texto debajo de la foto: nombre + una sola línea de meta (duración · precio) */
+.servicio-card-info {
+    padding: 1.2rem 0.2rem 0;
+}
+
+.servicio-nombre {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--blanco);
+    margin-bottom: 0.4rem;
+}
+
+.servicio-meta {
+    font-size: 1.3rem;
+    color: var(--colorlogo); /* duración y precio en un tono más discreto que el nombre */
+}
+
+.servicio-card:hover,
+.servicio-card:focus-visible {
+    border-color: var(--colorlogo);
+}
+
+.servicio-card.seleccionado {
+    border-color: var(--blanco); /* blanco en vez de --oscuro: sobre fondo oscuro, oscuro sería invisible */
+}
+
+/* ---- Calendario ---- */
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    gap: 1rem;
+    margin: 2rem 0 3rem;
+}
+
+.calendario-dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1.5rem 1rem;
+    background-color: var(--primario);
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+/* BUGFIX: número del día sin color explícito quedaba casi ilegible
+   sobre el fondo oscuro general de la página (bug ya existía antes
+   del cambio de paleta, no es nuevo de esta etapa) */
+.calendario-dia-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--oscuro); /* color normal: sobre fondo --primario de la tarjeta sin seleccionar */
+}
+
+.calendario-dia-mes {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--colorlogo);
+}
+
+.calendario-dia:hover,
+.calendario-dia:focus-visible {
+    border-color: var(--colorlogo);
+}
+
+.calendario-dia.seleccionado {
+    background-color: var(--colorlogo);
+    border-color: var(--colorlogo);
+}
+
+.calendario-dia.seleccionado .calendario-dia-num {
+    color: var(--oscuro); /* con fondo --colorlogo (claro-medio), oscuro sigue siendo legible */
+}
+
+.calendario-dia:disabled,
+.calendario-dia.no-disponible {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ---- Horarios ---- */
+.horarios-disponibles {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 2rem 0 3rem;
+}
+
+.horario-boton.seleccionado {
+    background-color: var(--blanco);
+    color: var(--oscuro);
+}
+
+/* ---- Formulario de datos del cliente ---- */
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 45rem;
+    margin-bottom: 2rem;
+}
+
+.campo-form label {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--blanco);
+}
+
+.campo-form input,
+.campo-form textarea {
+    padding: 1.2rem;
+    font-size: 1.6rem;
+    border: 1px solid var(--oscuro);
+    border-radius: 0.5rem;
+    color: var(--oscuro); /* el input en sí sigue con fondo claro: mejor legibilidad al escribir */
+    background-color: var(--blanco);
+}
+
+.error-mensaje {
+    color: #ff6b6b; /* rojo más claro que el original (#b3261e): el rojo oscuro no contrastaba bien sobre fondo oscuro */
+    font-size: 1.3rem;
+    margin-top: 0.5rem;
+    min-height: 1.6rem;
+}
+
+.error-mensaje:empty {
+    display: none;
+}
+
+/* ---- Confirmación ----
+   Se mantiene clara a propósito, para que destaque como el "recibo"
+   final sobre el fondo oscuro del resto del wizard. Centrada con
+   margin: auto en el eje horizontal. */
+.resumen-final {
+    background-color: var(--primario);
+    padding: 3rem;
+    border-radius: 0.8rem;
+    max-width: 50rem;
+    margin: 2rem auto 3rem;
+    color: var(--oscuro);
+}
+
+.resumen-final p {
+    font-size: 1.6rem;
+    margin: 0.8rem 0;
+}
+
+.mensaje-confirmacion {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    color: var(--blanco);
+}
+
+/* ---- Botón "volver" (secundario, distinto al de acción principal) ----
+   BUGFIX: heredaba color: var(--oscuro) de .boton, invisible (negro
+   sobre negro) al poner fondo oscuro en toda la página. */
+.wizard-atras {
+    background: none;
+    border: 1px solid var(--blanco);
+    color: var(--blanco);
+    margin-left: 1.5rem;
+}

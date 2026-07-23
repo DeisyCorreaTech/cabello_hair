@@ -1,78 +1,158 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cabello Moda Hair</title>
+    <title>Nosotrso | Cabello Moda Hair</title>
+
+    <meta name="description"
+        content="Conoce a Alexandra y Jose, estilistas y educadores en Cabello Moda Hair, Medellín. 15 años de experiencia en coloración capilar de lujo.">
+
+    <meta property="og:title" content="Nosotros | Cabello Moda Hair">
+    <meta property="og:description"
+        content="Conoce a Alexandra y Jose, estilistas y educadores en Cabello Moda Hair, Medellín, Colombia.">
+    <meta property="og:image" content="https://tudominio.com/img/portada.jpeg">
+    <!-- <meta property="og:url" content="https://tudominio.com/"> -->
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preload" href="css/styles.css" as="style">
+    <link href="css/nosotros.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400"> -->
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+SC:wght@100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"> -->
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-    <section>
-        <h1 class="title">Cabello Moda <span>Hair</span></h1>
+    <header class="site-header">
+        <a href="index.html" class="logo">Cabello Moda <span>Hair</span></a>
+
+        <nav class="nav-principal">
+            <div class="nav-dropdown">
+                <button type="button" class="nav-dropdown-trigger" aria-expanded="false"
+                    aria-controls="menu-hair-services">
+                    Hair Services
+                </button>
+                <ul id="menu-hair-services" class="nav-dropdown-menu" hidden>
+                    <li><a href="hairservices.html">Menú de Servicios</a></li>
+                    <!-- <li><a href="clientesexistentes.html">Clientes Existentes</a></li>
+                    <li><a href="nuevosclientes.html">Nuevos Clientes</a></li> -->
+                </ul>
+            </div>
+
+            <a href="./productos.html">Productos</a>
+            <a href="contacto.html">Contacto</a>
+            <!-- <a href="login.html">Login</a> -->
+        </nav>
+
+        <button type="button" id="boton-carrito" class="boton-carrito" aria-label="Ver carrito de compras">
+            🛒 <span id="contador-carrito">0</span>
+        </button>
+    </header>
+
+    <aside id="panel-carrito" class="panel-carrito" hidden>
+        <h2>Tu carrito</h2>
+        <ul id="lista-carrito" class="lista-carrito"></ul>
+        <p id="mensaje-carrito-vacio" class="mensaje-vacio">Tu carrito está vacío.</p>
+        <p class="carrito-total">Total: <span id="total-carrito">$ 0</span></p>
+        <button type="button" id="boton-vaciar-carrito" class="boton">Vaciar carrito</button>
+        <button type="button" id="boton-cerrar-carrito" class="boton" aria-label="Cerrar carrito">Cerrar</button>
+    </aside>
+
+    <section class="story-hero">
+        <div">
+            <h2 class="story-hero-titulo">Cabello Moda's Story</h2>
+        </div>
     </section>
+    <main>
+        <section class="split-section">
+            <div class="split-foto split-foto-enmarcada">
+                <img src="./img/fotoAleProfesionalNosotros.jpeg" alt="Alexandra, estilista de Cabello Moda" loading="lazy">
+            </div>
+            <div class="split-texto">
+                <h2 class="split-titulo">Meet Alexandra</h2>
+                <p class="split-subtitulo">Stylist + Educator</p>
+                <p>My name is Alexandra, and I'm a professional stylist, educator, and co-owner of Cabello Moda in
+                    Medellín, Antioquia, Colombia. I've been behind the chair for 15 years, specializing in luxury
+                    effortless hair.</p>
+                <p>Whether I am behind the chair or educating, I like to bring my fun and creative vibe and always
+                    strive to be super personable and relatable! I want to encourage others to push themselves to
+                    their fullest potential and help them reach the goals they have set out to accomplish.</p>
+            </div>
+        </section>
 
-    <section>
-        <h2>Cabello Moda´s Story</h2>
-        <img src="img/WhatsApp Image 2026-01-21 at 9.59.07 AM.jpeg">
-    </section>
-
-    <section>
-        <h2 class="title">Meet Cabello Moda</h2>
-        <p>Stylists</p>
-        <p>My name is Taya, and I’m a professional stylist, educator, and owner of Cove in Kelowna, British Columbia, Canada. 
-        I’ve been behind the chair for 10 years, specializing in luxury effortless hair.</p>
-
-        <p>Whether I am behind the chair or educating, I like to bring my fun and creative vibe and always strive to be super personable and relatable! 
-        I want to encourage others to push themselves to their fullest potential and help them reach the goals they have set out to accomplish.</p>
-
-        <p> knowledge and input in the hair industry, especially for new stylists, is so critical. So, I’m on a mission to educate and inspire other 
-        like minded stylists to grow in all aspect’s of their careers.</p>
-    </section>
-
-    <section>
-        <h3>Cabello Moda Hair</h3>
-            <p>Loma de los Bernal, Belen</p>
-            <p>Medellin, Colombia</p>
-    </section>    
-
-    <section>
-        <h3>contact</h3>
-            <p>Hello@cabellomoda.com</p>
-            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c3c3c3" stroke-width="1.75" 
-                stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-instagram"><path 
-                stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
-                <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M16.5 7.5v.01" /></svg></p>
-            <p>@cabellomodadomicilio</p>
-    </section>
-
-    <section>
-        <h2>Subscribe for updates</h2>
-        <p>Never miss updates or news of upcoming classes!</p>
-        <form>
-            <label for="email" class="visually-hidden">
-            </label>
-
-            <input 
-                type="email" 
-                id="email"
-                name="email"
-                placeholder="Email Address"
-                required>  
-
-            <button type="submit"aria-label="Enviar">&rarr;</button>
-        </form>
-    </section>
+        <section class="split-section split-section-invertida">
+            <div class="split-foto">
+                <img src="./img/fotoJoseNosotros.jpeg" alt="Jose, estilista de Cabello Moda" loading="lazy">
+            </div>
+            <div class="split-texto">
+                <h2 class="split-titulo">Meet Jose</h2>
+                <p class="split-subtitulo">Stylist + Educator</p>
+                <p>My name is Jose, and I'm a professional stylist and co-owner of Cabello Moda. We started in
+                    Venezuela and later moved to Medellín, where we've been for 8 years now.</p>
+                <p>Knowledge and input in the hair industry, especially for new stylists, is so critical. So, we're
+                    on a mission to educate and inspire other like-minded stylists to grow in all aspects of their
+                    careers.</p>
+            </div>
+        </section>
+    </main>
 
 
-    <footer>
-        <p>Privacy polity</p>
-        <p>Terms of Services</p>
+    <footer class="site-footer">
+        <div class="footer-columnas">
+            <div class="footer-col">
+                <h3 class="footer-marca">Cabello Moda <span>Hair</span></h3>
+                <p>Loma de los Bernal, Belén</p>
+                <p>Medellín, Colombia</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p>Whatsapp</p>
+                <p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
+                        <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                        <path d="M16.5 7.5v.01" />
+                    </svg>
+                    @cabellomodadomicilio
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Subscribe for updates</h3>
+                <p>Never miss updates or promotions from Cabello Moda Hair!</p>
+            </div>
+        </div>
+
+        <div class="footer-legal">
+            <p>&copy; 2026 Cabello Moda Hair</p>
+            <div class="footer-legal-links">
+                <a href="privacidad.html">Privacy Policy</a>
+                <a href="terminos.html">Terms of Services</a>
+            </div>
+        </div>
     </footer>
-    
+
+    <script src="js/carrito.js"></script>
+    <script>
+        document.querySelector(".nav-dropdown-trigger").addEventListener("click", () => {
+            const menu = document.getElementById("menu-hair-services");
+            const trigger = document.querySelector(".nav-dropdown-trigger");
+            const abierto = !menu.hidden;
+            menu.hidden = abierto;
+            trigger.setAttribute("aria-expanded", String(!abierto));
+        });
+    </script>
+
+
 </body>
+
 </html>

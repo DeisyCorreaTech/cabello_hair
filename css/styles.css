@@ -1,33 +1,44 @@
 :root {
     --blanco: #FFFFFF;
-    --priamrio: #F4F0E7;
+    --primario: #F4F0E7;
     --oscuro: #282828;
     --colorlogo: #9B907E;
-
-    --fuentrePrincipal: 3.8rem;
 }
-/* // : es un seudoselector que no existe en el html (custompropietis) */
+
+/* :focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--colorlogo);
+    outline-offset: 2px;
+}
 
 /* Globales */
 html {
     font-size: 62.5%;
-    box-sizing: border-box; /* Hack para Box Model*/
+    box-sizing: border-box;
 }
 
-*, *:before, *:after {
+*,
+*:before,
+*:after {
     box-sizing: inherit;
 }
 
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
 body {
-    font-size: 16px; /* 1rem = 10px*/
+    font-size: 16px;
     font-family: "Libre Baskerville", serif;
 }
-/* .contenedor {
-    max-width: 120rem;
-    /* margin: 7rem auto; */
-/* } */ */
+
 .boton {
-    background-color: var(--priamrio);
+    background-color: var(--primario);
     color: var(--oscuro);
     padding: 1rem 3rem;
     margin-top: 3rem;
@@ -35,10 +46,11 @@ body {
     text-decoration: none;
     text-transform: uppercase;
     font-weight: 700;
-    border-radius: .5rem ;
+    border-radius: .5rem;
     width: 70%;
-    text-align: center; 
+    text-align: center;
 }
+
 @media (min-width: 768px) {
     .boton {
         width: auto;
@@ -47,174 +59,452 @@ body {
 
 /* Tipografia */
 h1 {
-    font-size: 3.8rem; 
-    text-align: center;
+    font-size: 3.8rem;
+    padding-top: 5rem;
+    padding-left: 3rem;
 }
+
 h2 {
-    font-size: 3.8rem; 
+    font-size: 3.8rem;
     text-align: center;
 }
+
 h3 {
-    font-size: 2rem; 
+    font-size: 2rem;
 }
+
 h4 {
-    font-size: 1.4rem;
+    font-size: 2rem;
     text-transform: uppercase;
 }
 
 /* Titulos */
 .title {
     text-align: left;
-    font-size: 4.5re; 
+    font-size: 4.5rem;
     font-family: "plus jakarta sans", sans-serif;
     text-transform: uppercase;
     letter-spacing: 0.5rem;
     font-weight: 550;
     transform: scaleY(0.85);
 }
-.title span {
-    font-size: 2.8rem;
-}
-.text {
-    text-align: center;
+
+.contenido-hero .title span {
+    font-size: inherit;
 }
 
-/* Navegacion Principal */
-/* .nav-bg {
-    background-color: var(--priamrio);
-} */
-.navegacion-principal {
+/* ---- Story hero: componente compartido (nosotros.html Y hairservices.html) ---- */
+.story-hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(../img/fotoduenos3.jpeg);
+    background-size: cover;
+    background-position: center 30%;
+    min-height: 50vh;
+    background-repeat: no-repeat;
     display: flex;
-    flex-direction: column;
-    gap: 3rem;
-}
-
-@media (min-width: 768px) {
-    .navegacion-principal {
-    flex-direction: row;
+    align-items: center;
     justify-content: center;
-    gap: 4rem;
-    }
+    text-align: center;
+    position: relative;
 }
 
-.navegacion-principal a {
-    text-align: center;
+.story-hero-titulo {
+    color: var(--blanco);
+    text-transform: uppercase;
+    font-size: 3.5rem;
+    letter-spacing: 0.1rem;
+    padding-top: 10rem;
+}
+
+/* ---- Fila de "pills": componente compartido (index.html Y hairservices.html) ---- */
+.hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 0 2rem;
+}
+
+.hero-pills .pill {
+    background-color: var(--primario);
     color: var(--oscuro);
     text-decoration: none;
-    font-size: 1.6rem;
+    padding: 1.4rem 2.5rem;
+    border-radius: 0.8rem;
     font-weight: 700;
-    padding: 1.2rem 2.5rem;
-    background-color: var(--priamrio);
-    border: 1px solid var(--oscuro);
-    border-radius: 0.5rem;
     text-transform: uppercase;
-    letter-spacing: 0.1rem;
-
-
+    font-size: 1.4rem;
+    letter-spacing: 0.05rem;
+    white-space: nowrap;
 }
-.navegacion-principal a:hover {
+
+.hero-pills .pill:hover {
     background-color: var(--colorlogo);
 }
 
-/* Hero */
-.hero {
-    background-image: url(../img/portada.jpeg);
-    background-repeat: no-repeat;
-    background-size: cover;
-    height: 100vh;
-    position: relative;
+.title span {
+    font-size: 2.8rem;
 }
+
+.text {
+    text-align: center;
+    margin-bottom: 10rem;
+}
+
+/* ---- Contenido de hero: componente de layout reutilizable
+   (se combina con distintos fondos: .hero en index, futuro
+   .story-hero-hair-services en hairservices.html) ---- */
 .contenido-hero {
     position: absolute;
     background-color: rgb(0 0 0 / 0%);
     width: 100%;
     height: 100%;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    margin-top: 20rem;
 }
+
 .contenido-hero h1 {
     color: var(--blanco);
 }
 
-/* dos columnas */
-.dos-columnas {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-    padding: 6rem 4rem;
-    align-items: start;
-    background-color: var(--oscuro);
-    color: var(--blanco);    
-}
-@media (min-width: 768px) {
-    .dos-columnas {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 2rem;
-        min-height: 100vh;
-        align-items: stretch;
-    }
-    .text-area {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%; /* ocupa toda la atura del area del grid*/
-        min-height: 100%;
-    }
-}
-.imagenes {
-    grid-column: 2;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: start;
-    order: 1;
-}
-.text-area {
-    padding-left: 7rem;
-    grid-column: 1;
-    grid-row: 1;
-    order: 2;
-}
-.imagenes img {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    border: 5px solid var(--blanco);
-}
-.imagenes img:last-child {
-    width: 60%;
-    margin-top: 2rem;
-    right: 0;
-    top: 15rem;
-    margin-top: 10rem;
-}
-.imagenes img:first-child {
-    width: 70%;
-    margin-inline-start: auto;
-}
-.text-bottom nav a {
-    color: var(--blanco);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 600;
-    text-decoration: none;
-}
-.text-bottom p {
-    font-size: 1.2rem;
-}
-.text-bottom nav {
-    margin-top: 4rem;
-}
-.text-bottom nav a::after {
-    content: " →";
-    margin-left: o.5rem;
-    transition: transform 0.3s ease;
-}
-.text-bottom nav a:hover::after {
-    transform: translateX(5px);
+.contenido-hero .title {
+    text-align: center;
+    padding: 0;
 }
 
+/* Header global */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background-color: var(--primario);
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.site-header .logo {
+    font-family: "Libre Baskerville", serif;
+    font-size: 2.2rem;
+    color: var(--oscuro);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.nav-principal {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.nav-principal>a,
+.nav-dropdown-trigger {
+    color: var(--oscuro);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+.nav-principal>a[aria-current="page"] {
+    font-weight: 700;
+    color: var(--oscuro);
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-trigger {
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--oscuro);
+    cursor: pointer;
+    padding: 0;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--blanco);
+    border: 1px solid var(--oscuro);
+    border-radius: 0.5rem;
+    list-style: none;
+    padding: 1rem 0;
+    margin-top: 1rem;
+    min-width: 20rem;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+    z-index: 10;
+}
+
+.nav-dropdown-menu li a {
+    display: block;
+    padding: 1rem 2rem;
+    color: var(--oscuro);
+    text-decoration: none;
+    font-size: 1.4rem;
+}
+
+.nav-dropdown-menu li a:hover {
+    background-color: var(--primario);
+}
+
+.boton-carrito {
+    background: none;
+    border: 1px solid var(--oscuro);
+    border-radius: 0.5rem;
+    padding: 0.8rem 1.2rem;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+/* ---- Panel del carrito (compartido: index, nosotros, productos, citas) ----
+   Movido desde productos.css: este componente aparece en las 4 páginas,
+   no solo en Productos, así que pertenece aquí. */
+.panel-carrito {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 32rem;
+    max-width: 90vw;
+    height: 100%;
+    background-color: var(--blanco);
+    border-left: 1px solid var(--oscuro);
+    padding: 3rem 2rem;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: -4px 0 15px rgb(0 0 0 / 15%);
+}
+
+.lista-carrito {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 1.4rem;
+}
+
+.item-carrito .controles-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.item-carrito button {
+    background: var(--primario);
+    border: 1px solid var(--oscuro);
+    border-radius: 0.3rem;
+    cursor: pointer;
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+.carrito-total {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.site-footer {
+    background-color: var(--colorlogo);
+    color: var(--blanco);
+    padding: 6rem 4rem 0;
+}
+
+.footer-columnas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+    .footer-columnas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.footer-col h3 {
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    letter-spacing: 0.05rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.footer-marca {
+    font-family: "Libre Baskerville", serif;
+    font-size: 2.6rem;
+    text-transform: none;
+}
+
+.footer-col p {
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.footer-nav a,
+.footer-col a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+.footer-nav a:hover,
+.footer-col a:hover {
+    text-decoration: underline;
+}
+
+.form-newsletter {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    border-bottom: 1px solid var(--blanco);
+    padding-bottom: 0.5rem;
+}
+
+.form-newsletter input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--blanco);
+    font-size: 1.5rem;
+    padding: 0.5rem 0;
+}
+
+.form-newsletter input::placeholder {
+    color: rgb(255 255 255 / 70%);
+}
+
+.boton-pill {
+    background-color: var(--primario);
+    color: var(--oscuro);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.footer-legal {
+    background-color: var(--oscuro);
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 4rem;
+    margin: 0 -4rem;
+    font-size: 1.4rem;
+}
+
+@media (min-width: 768px) {
+    .footer-legal {
+        flex-direction: row;
+    }
+}
+
+.footer-legal-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-legal-links a {
+    color: var(--blanco);
+    text-decoration: none;
+}
+
+.newsletter-banner {
+    background-image: linear-gradient(rgba(154, 123, 123, 0.45), rgba(0, 0, 0, 0.45)), url(../img/fotoduenos3.jpeg);
+    background-size: cover;
+    background-position: center 33%;
+    position: relative;
+    padding: 8rem 4rem;
+}
+
+.newsletter-overlay {
+    position: relative;
+    max-width: 70rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.newsletter-titulo {
+    color: var(--blanco);
+    text-transform: uppercase;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 0.1rem;
+    margin-bottom: 3rem;
+}
+
+.form-newsletter-banner {
+    justify-content: center;
+    border-bottom: none;
+    gap: 1.5rem;
+}
+
+.form-newsletter-banner input {
+    max-width: 30rem;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--blanco);
+    color: var(--blanco);
+    font-size: 1.6rem;
+    padding: 1rem 0;
+    text-align: center;
+    font-family: "Libre Baskerville", serif;
+}
+
+.form-newsletter-banner input::placeholder {
+    color: var(--blanco);
+    opacity: 1;
+}
+
+.form-newsletter-banner .boton-pill {
+    background-color: var(--primario);
+    color: var(--oscuro);
+    border: none;
+    padding: 1.4rem 3rem;
+    border-radius: 5rem;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.visually-hidden {
+    color: var(--oscuro);
+}

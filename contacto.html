@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Cabello Moda Hair</title>
+    <meta name="description" content="Contáctanos en Cabello Moda Hair, Medellín: escríbenos tus preguntas, solicitudes o comentarios.">
+
+    <meta property="og:title" content="Contacto | Cabello Moda Hair">
+    <meta property="og:description" content="Contáctanos en Cabello Moda Hair, Medellín: escríbenos tus preguntas, solicitudes o comentarios.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="preload" href="css/normalize.css" as="style">
+
+    <link rel="preload" href="css/styles.css" as="style">
+    <link href="css/styles.css" rel="stylesheet">
+    <link href="css/contacto.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">Cabello Moda <span>Hair</span></a>
+        <nav class="nav-principal">
+            <div class="nav-dropdown">
+                <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-hair-services">
+                    Hair Services
+                </button>
+                <ul id="menu-hair-services" class="nav-dropdown-menu" hidden>
+                    <li><a href="hairservices.html">Menú de Servicios</a></li>
+                    <!-- <li><a href="clientesexistentes.html">Clientes Existentes</a></li>
+                    <li><a href="nuevosclientes.html">Nuevos Clientes</a></li> -->
+                </ul>
+            </div>
+            <a href="./nosotros.html">Nosotros</a>
+            <a href="productos.html">Productos</a>
+            <a href="contacto.html" aria-current="page">Contacto</a>
+            <!-- <a href="./login.html">Login</a> -->
+        </nav>
+        <button type="button" id="boton-carrito" class="boton-carrito" aria-label="Ver carrito de compras">
+            🛒 <span id="contador-carrito">0</span>
+        </button>
+    </header>
+
+    <aside id="panel-carrito" class="panel-carrito" hidden>
+        <h2>Tu carrito</h2>
+        <ul id="lista-carrito" class="lista-carrito"></ul>
+        <p id="mensaje-carrito-vacio" class="mensaje-vacio">Tu carrito está vacío.</p>
+        <p class="carrito-total">Total: <span id="total-carrito">$ 0</span></p>
+        <button type="button" id="boton-vaciar-carrito" class="boton">Vaciar carrito</button>
+        <button type="button" id="boton-cerrar-carrito" class="boton" aria-label="Cerrar carrito">Cerrar</button>
+    </aside>
+
+    <main class="contacto-pagina">
+        <div class="contacto-foto">
+            <img src="img/fotoAleProfesionalNosotros.jpeg" alt="Estilista de Cabello Moda Hair" loading="lazy">
+        </div>
+
+        <div class="contacto-formulario-wrapper">
+            <h1 class="title">Contact Form</h1>
+
+            <form id="form-contacto" novalidate>
+                <div class="campo-form-fila">
+                    <div class="campo-form">
+                        <label for="nombre-contacto">Nombre <span class="campo-requerido">(requerido)</span></label>
+                        <input type="text" id="nombre-contacto" name="nombre" required minlength="2">
+                        <span class="error-mensaje" data-error-para="nombre-contacto"></span>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="apellido-contacto">Apellido <span class="campo-requerido">(requerido)</span></label>
+                        <input type="text" id="apellido-contacto" name="apellido" required minlength="2">
+                        <span class="error-mensaje" data-error-para="apellido-contacto"></span>
+                    </div>
+                </div>
+
+                <div class="campo-form">
+                    <label for="email-contacto">Correo electrónico <span class="campo-requerido">(requerido)</span></label>
+                    <input type="email" id="email-contacto" name="email" required>
+                    <span class="error-mensaje" data-error-para="email-contacto"></span>
+                </div>
+
+                <div class="campo-form">
+                    <label for="telefono-contacto">Teléfono / WhatsApp</label>
+                    <input type="tel" id="telefono-contacto" name="telefono">
+                    <span class="error-mensaje" data-error-para="telefono-contacto"></span>
+                </div>
+
+                <div class="campo-form">
+                    <label for="mensaje-contacto">Preguntas / Solicitudes / Comentarios</label>
+                    <textarea id="mensaje-contacto" name="mensaje" rows="5"></textarea>
+                </div>
+
+                <button type="submit" class="boton">Submit</button>
+                <p id="mensaje-confirmacion-contacto" class="mensaje-confirmacion" hidden></p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-columnas">
+            <div class="footer-col">
+                <h3 class="footer-marca">Cabello Moda <span>Hair</span></h3>
+                <p>Loma de los Bernal, Belén</p>
+                <p>Medellín, Colombia</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p>Whatsapp</p>
+                <p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
+                        <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                        <path d="M16.5 7.5v.01" />
+                    </svg>
+                    @cabellomodadomicilio
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Subscribe for updates</h3>
+                <p>Never miss updates or promotions from Cabello Moda Hair!</p>
+            </div>
+        </div>
+
+        <div class="footer-legal">
+            <p>&copy; 2026 Cabello Moda Hair</p>
+            <div class="footer-legal-links">
+                <a href="privacidad.html">Privacy Policy</a>
+                <a href="terminos.html">Terms of Services</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/carrito.js"></script>
+    <script src="js/contacto.js" defer></script>
+    <script>
+        document.querySelector(".nav-dropdown-trigger").addEventListener("click", () => {
+            const menu = document.getElementById("menu-hair-services");
+            const trigger = document.querySelector(".nav-dropdown-trigger");
+            const abierto = !menu.hidden;
+            menu.hidden = abierto;
+            trigger.setAttribute("aria-expanded", String(!abierto));
+        });
+    </script>
+</body>
+</html>

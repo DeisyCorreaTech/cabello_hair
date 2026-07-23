@@ -1,0 +1,72 @@
+/* css/nosotros.css */
+/* Estilos específicos de la página Nosotros (Meet Cabello Moda's Story) */
+
+
+/* ---- Split Meet Cabello Moda: secciones zig-zag (Alexandra / Jose) ---- */
+.split-section {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .split-section {
+        grid-template-columns: 1fr 1fr;
+        min-height: 70vh;
+    }
+
+    /* Invierte visualmente el orden de las columnas sin tocar el HTML */
+    .split-section-invertida .split-foto {
+        order: 2;
+    }
+
+    .split-section-invertida .split-texto {
+        order: 1;
+    }
+}
+
+.split-foto {
+    min-height: 40vh;
+}
+
+.split-foto-enmarcada {
+    padding: 4rem 0;
+    background-color: var(--oscuro);
+}
+
+.split-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.split-texto {
+    background-color: var(--primario);
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.split-titulo {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    text-transform: uppercase;
+    font-size: 3rem;
+    letter-spacing: 0.05rem;
+    text-align: left;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.split-subtitulo {
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    font-size: 1.5rem;
+    color: var(--colorlogo);
+    margin-bottom: 2rem;
+}
+
+.split-texto p {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+}

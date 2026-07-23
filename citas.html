@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar Cita | Cabello Moda Hair</title>
+    <meta name="description" content="Agenda tu cita en Cabello Moda Hair: elige tu servicio, fecha y hora en minutos.">
+
+    <meta property="og:title" content="Reservar Cita | Cabello Moda Hair">
+    <meta property="og:description"
+        content="Agenda tu cita en Cabello Moda Hair: elige tu servicio, fecha y hora en minutos.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preload" href="css/styles.css" as="style">
+    <link href="css/styles.css" rel="stylesheet">
+    <link href="css/citas.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">Cabello Moda <span>Hair</span></a>
+        <nav class="nav-principal">
+            <div class="nav-dropdown">
+                <button type="button" class="nav-dropdown-trigger" aria-expanded="false"
+                    aria-controls="menu-hair-services">
+                    Hair Services
+                </button>
+                <ul id="menu-hair-services" class="nav-dropdown-menu" hidden>
+                    <li><a href="hairservices.html">Menú de Servicios</a></li>
+                    <!-- <li><a href="clientesexistentes.html">Clientes Existentes</a></li>
+                    <li><a href="nuevosclientes.html">Nuevos Clientes</a></li> -->
+                </ul>
+            </div>
+            <a href="./nosotros.html">Nosotros</a>
+            <a href="productos.html">Productos</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <button type="button" id="boton-carrito" class="boton-carrito" aria-label="Ver carrito de compras">
+            🛒 <span id="contador-carrito">0</span>
+        </button>
+    </header>
+
+    <aside id="panel-carrito" class="panel-carrito" hidden>
+        <h2>Tu carrito</h2>
+        <ul id="lista-carrito" class="lista-carrito"></ul>
+        <p id="mensaje-carrito-vacio" class="mensaje-vacio">Tu carrito está vacío.</p>
+        <p class="carrito-total">Total: <span id="total-carrito">$ 0</span></p>
+        <button type="button" id="boton-vaciar-carrito" class="boton">Vaciar carrito</button>
+        <button type="button" id="boton-cerrar-carrito" class="boton" aria-label="Cerrar carrito">Cerrar</button>
+    </aside>
+
+    <main class="citas-wizard">
+        <h1 class="title">Reserva tu Cita</h1>
+
+        <!-- Indicador de progreso: muestra en qué paso va el cliente -->
+        <ol class="wizard-progreso">
+            <li data-paso="servicio" class="activo">1. Servicio</li>
+            <li data-paso="calendario">2. Fecha</li>
+            <li data-paso="hora">3. Hora</li>
+            <li data-paso="datos">4. Tus datos</li>
+            <li data-paso="confirmacion">5. Confirmar y pagar</li>
+        </ol>
+
+        <!-- PASO 1: Selección de servicio -->
+        <section id="paso-servicio" class="wizard-paso">
+            <h2>Elige tu servicio</h2>
+            <div id="contenedor-servicios" class="servicios-por-categoria">
+                <!-- JS inserta aquí los servicios agrupados por categoría -->
+
+            </div>
+        </section>
+
+        <!-- PASO 2: Calendario -->
+        <section id="paso-calendario" class="wizard-paso" hidden>
+            <h2>Elige una fecha</h2>
+            <p class="servicio-seleccionado-resumen" id="resumen-servicio-calendario"></p>
+            <div id="contenedor-calendario" class="calendario-grid">
+                <!-- JS inserta aquí las fechas disponibles -->
+
+            </div>
+            <button type="button" class="boton wizard-atras" data-volver-a="servicio">← Cambiar servicio</button>
+        </section>
+
+        <!-- PASO 3: Hora -->
+        <section id="paso-hora" class="wizard-paso" hidden>
+            <h2>Elige la hora</h2>
+            <p class="servicio-seleccionado-resumen" id="resumen-servicio-hora"></p>
+            <div class="horarios-disponibles">
+                <button type="button" class="boton horario-boton" data-hora="08:30" aria-pressed="false">8:30
+                    AM</button>
+                <button type="button" class="boton horario-boton" data-hora="14:00" aria-pressed="false">2:00
+                    PM</button>
+            </div>
+            <button type="button" class="boton wizard-atras" data-volver-a="calendario">← Cambiar fecha</button>
+        </section>
+
+        <!-- PASO 4: Datos del cliente -->
+        <section id="paso-datos" class="wizard-paso" hidden>
+            <h2>Tus datos</h2>
+            <form id="form-datos-cliente" novalidate>
+                <!-- novalidate le dice al nav que js se encargara de validar y mostrar los errores y no la navegacion nativa-->
+                <div class="campo-form">
+                    <label for="nombre-cliente">Nombre completo</label>
+                    <input type="text" id="nombre-cliente" name="nombre" required minlength="3">
+                    <span class="error-mensaje" data-error-para="nombre-cliente"></span>
+                </div>
+
+                <div class="campo-form">
+                    <label for="telefono-cliente">Teléfono / WhatsApp</label>
+                    <input type="tel" id="telefono-cliente" name="telefono" required>
+                    <span class="error-mensaje" data-error-para="telefono-cliente"></span>
+                </div>
+
+                <div class="campo-form">
+                    <label for="email-cliente">Correo electrónico</label>
+                    <input type="email" id="email-cliente" name="email" required>
+                    <span class="error-mensaje" data-error-para="email-cliente"></span>
+                </div>
+
+                <div class="campo-form">
+                    <label for="notas-cliente">Notas adicionales (opcional)</label>
+                    <textarea id="notas-cliente" name="notas" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="boton">Continuar a confirmación →</button>
+                <button type="button" class="boton wizard-atras" data-volver-a="hora">← Cambiar hora</button>
+            </form>
+        </section>
+
+        <!-- PASO 5: Confirmación y pago -->
+        <section id="paso-confirmacion" class="wizard-paso" hidden>
+            <h2>Confirma tu cita</h2>
+            <div id="resumen-final" class="resumen-final">
+                <!-- JS inserta aquí el resumen completo: servicio, fecha, hora, datos, precio -->
+            </div>
+            <button type="button" id="boton-reservar-pagar" class="boton">Reservar y Pagar</button>
+            <p id="mensaje-confirmacion" class="mensaje-confirmacion" hidden></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-columnas">
+            <div class="footer-col">
+                <h3 class="footer-marca">Cabello Moda <span>Hair</span></h3>
+                <p>Loma de los Bernal, Belén</p>
+                <p>Medellín, Colombia</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p>Whatsapp</p>
+                <p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
+                        <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                        <path d="M16.5 7.5v.01" />
+                    </svg>
+                    @cabellomodadomicilio
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Subscribe for updates</h3>
+                <p>Never miss updates or promotions from Cabello Moda Hair!</p>
+            </div>
+        </div>
+
+        <div class="footer-legal">
+            <p>&copy; 2026 Cabello Moda Hair</p>
+            <div class="footer-legal-links">
+                <a href="privacidad.html">Privacy Policy</a>
+                <a href="terminos.html">Terms of Services</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data/servicios.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/citas.js" defer></script>
+    <script>
+        document.querySelector(".nav-dropdown-trigger").addEventListener("click", () => {
+            const menu = document.getElementById("menu-hair-services");
+            const trigger = document.querySelector(".nav-dropdown-trigger");
+            const abierto = !menu.hidden;
+            menu.hidden = abierto;
+            trigger.setAttribute("aria-expanded", String(!abierto));
+        });
+    </script>
+</body>
+
+</html>

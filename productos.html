@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Cabello Moda Hair</title>
+    <meta name="description"
+        content="Catalogo de productos profesionales de coloracion cuidado capilar y styling en Cabello Moda Hair, Medellín">
+
+    <meta property="og:title" content="Productos | Cabello Moda Hair">
+    <meta property="og:description"
+        content="Catálogo de productos profesionales de coloración, cuidado capilar y styling.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preload" href="css/normalize.css" as="style">
+    <link rel="stylesheet" href="css/normalize.css">
+
+    <link rel="preload" href="css/styles.css" as="style">
+    <link href="css/styles.css" rel="stylesheet">
+    <link href="css/productos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">Cabello Moda <span>Hair</span></a>
+
+        <nav class="nav-principal">
+            <div class="nav-dropdown">
+                <button type="button" class="nav-dropdown-trigger" aria-expanded="false"
+                    aria-controls="menu-hair-services">
+                    Hair Services
+                </button>
+                <ul id="menu-hair-services" class="nav-dropdown-menu" hidden>
+                    <li><a href="hairservices.html">Menú de Servicios</a></li>
+                    <!-- <li><a href="clientesexistentes.html">Clientes Existentes</a></li>
+                    <li><a href="nuevosclientes.html">Nuevos Clientes</a></li> -->
+                </ul>
+            </div>
+
+            <a href="./nosotros.html">Nosotros</a>
+            <a href="productos.html">Productos</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <button type="button" id="boton-carrito" class="boton-carrito" aria-label="Ver carrito de compras">
+            🛒 <span id="contador-carrito">0</span>
+        </button>
+    </header>
+
+    <aside id="panel-carrito" class="panel-carrito" hidden>
+        <h2>Tu carrito</h2>
+        <ul id="lista-carrito" class="lista-carrito"></ul>
+        <p id="mensaje-carrito-vacio" class="mensaje-vacio">Tu carrito está vacío.</p>
+        <p class="carrito-total">Total: <span id="total-carrito">$ 0</span></p>
+        <button type="button" id="boton-vaciar-carrito" class="boton">Vaciar carrito</button>
+        <button type="button" id="boton-cerrar-carrito" class="boton" aria-label="Cerrar carrito">Cerrar</button>
+    </aside>
+
+    <main>
+        <section class="productos-destacados">
+            <h2 class="title">Destacados</h2>
+            <div id="contenedor-destacados" class="grid-productos">
+                <!-- JS inserta aquí las tarjetas con destacado: true -->
+            </div>
+        </section>
+
+        <section class="catalogo">
+            <h2 class="title">Catálogo</h2>
+
+            <div class="controles-catalogo">
+                <label for="buscador" class="visually-hidden">Buscar producto</label>
+                <input type="search" id="buscador" placeholder="Buscar producto...">
+                <!-- INPUT TYPE=SEARCH EL NAVEGADOR LIMPIA EL CAMPO Y EN MOV CAMBIA EL TECLADO PARA MOSTRAR EL BOTON  BUSCAR-->
+
+                <label for="filtro-categoria" class="visually-hidden">Filtrar por categoría</label>
+                <select id="filtro-categoria">
+                    <option value="todos">Todas las categorías</option>
+                    <!-- JS inserta aquí las <option> según las categorías del array -->
+                </select>
+            </div>
+
+            <p id="mensaje-vacio" class="mensaje-vacio" hidden>No se encontraron productos.</p>
+            <!-- ID=M VACIO LA PAG NO SE ROMPE SI EL USUARIO BUSCA ALGO QEU NO EXISTE -->
+
+            <div id="contenedor-catalogo" class="grid-productos">
+                <!-- JS inserta aquí TODAS las tarjetas de producto -->
+            </div>
+        </section>
+    </main>
+
+
+    <section class="newsletter-banner">
+        <div class="newsletter-overlay">
+            <h2 class="newsletter-titulo">Subscribe for Updates</h2>
+            <form class="form-newsletter form-newsletter-banner">
+                <label for="banner-email" class="visually-hidden">Email Address</label>
+                <input type="email" id="banner-email" name="email" placeholder="Email Address" required>
+                <button type="submit" class="boton-pill">Sign Up</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-columnas">
+            <div class="footer-col">
+                <h3 class="footer-marca">Cabello Moda <span>Hair</span></h3>
+                <p>Loma de los Bernal, Belén</p>
+                <p>Medellín, Colombia</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p>Hello@cabellomoda.com</p>
+                <p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
+                        <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                        <path d="M16.5 7.5v.01" />
+                    </svg>
+                    @cabellomodadomicilio
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Subscribe for updates</h3>
+                <p>Never miss updates or promotions from Cabello Moda Hair!</p>
+            </div>
+        </div>
+
+        <div class="footer-legal">
+            <p>&copy; 2026 Cabello Moda Hair</p>
+            <div class="footer-legal-links">
+                <a href="privacidad.html">Privacy Policy</a>
+                <a href="terminos.html">Terms of Services</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/productos.js" defer></script>
+    <script>
+        document.querySelector(".nav-dropdown-trigger").addEventListener("click", () => {
+            const menu = document.getElementById("menu-hair-services");
+            const trigger = document.querySelector(".nav-dropdown-trigger");
+            const abierto = !menu.hidden;
+            menu.hidden = abierto;
+            trigger.setAttribute("aria-expanded", String(!abierto));
+        });
+    </script>
+</body>
+
+</html>
